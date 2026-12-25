@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>١ ساڵ و ٤ مانگ لەگەڵ تۆ | لیلی 🖤</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(255, 110, 165, 0.24), transparent 44%),
+        radial-gradient(circle at 82% 70%, rgba(92, 107, 192, 0.18), transparent 48%),
+        linear-gradient(180deg, #120718 0%, #090411 58%, #040208 100%);
+      color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    #rainCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; touch-action: none;
+    }
+    .wrap {
+      position: relative; z-index: 2;
+      max-width: 490px; margin: 0 auto;
+      padding: 16px 14px 52px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .top-pill {
+      align-self: center;
+      font-size: 12px; color: #ffeaf2;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 175, 210, 0.3);
+      backdrop-filter: blur(10px);
+      padding: 6px 16px; border-radius: 999px;
+    }
+    .hero-space { height: 222px; pointer-events: none; }
+    .card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(44, 16, 40, 0.78), rgba(14, 6, 20, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 160, 202, 0.32);
+      border-radius: 28px;
+      padding: 24px 16px 18px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 95, 155, 0.14);
+    }
+    .cat {
+      position: absolute; top: -58px; left: 18px;
+      width: 84px; height: 72px; pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+    }
+    .tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff3d81, #ff8fab);
+      padding: 5px 15px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(255, 61, 129, 0.32);
+    }
+    h1 {
+      font-size: 26px; font-weight: 800;
+      background: linear-gradient(180deg, #ffffff 0%, #ffd2e3 60%, #ff7aa8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .sub { font-size: 13.5px; color: #f7e4ee; line-height: 1.78; }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 9px; margin-top: 14px;
+    }
+    .cell {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 165, 205, 0.22);
+      border-radius: 18px; padding: 11px 6px;
+    }
+    .num { display: block; font-size: 22px; font-weight: 800; color: #ff8ab2; }
+    .lbl { display: block; font-size: 11.5px; color: #ead2df; margin-top: 2px; }
+    .sum { margin-top: 11px; font-size: 12px; color: #f5cfe0; }
+    .btn {
+      width: 100%; border: 0; border-radius: 999px;
+      padding: 15px 20px; font-size: 16px; font-weight: 800;
+      color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, #ff2e79, #ff709e, #ffb3cb);
+      box-shadow: 0 14px 32px rgba(255, 46, 121, 0.38);
+    }
+    .btn:active { transform: scale(0.98); }
+    .modal {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(6, 2, 10, 0.88); backdrop-filter: blur(14px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .letter {
+      width: 100%; max-width: 520px; max-height: 84vh; overflow-y: auto;
+      background: linear-gradient(165deg, #2b1029, #100615);
+      border: 1px solid rgba(255, 160, 202, 0.38);
+      border-radius: 26px; padding: 24px 20px;
+      line-height: 2.08; font-size: 15px; color: #fff3f8;
+    }
+    .letter h2 { color: #ff9bc0; font-size: 20px; text-align: center; margin-bottom: 14px; }
+    .letter p { margin-bottom: 14px; text-align: justify; }
+    .sig { text-align: left; font-weight: 800; color: #ff8ab2; margin-top: 8px; }
+    .close {
+      margin-top: 14px; width: 100%; padding: 12px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1);
+      color: #fff; font-weight: 700; cursor: pointer;
+    }
+    .fly {
+      position: fixed; bottom: -24px; z-index: 40; pointer-events: none;
+      font-size: 20px; animation: rise 4s linear forwards;
+    }
+    @keyframes rise {
+      to { transform: translateY(-112vh) rotate(260deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="rainCanvas"></canvas>
+
+  <div class="wrap">
+    <div class="top-pill">٢٥ / ٨ / ٢٠٢٥ — بارانی نەرم و هێواش 🌧️🖤</div>
+    <div class="hero-space"></div>
+
+    <div class="card">
+      <svg class="cat" viewBox="0 0 120 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff7fa"/>
+            <stop offset="100%" stop-color="#f2cde0"/>
+          </linearGradient>
+        </defs>
+        <path d="M84 78 Q114 70 108 40 Q105 28 96 34" fill="none" stroke="url(#fur)" stroke-width="7.5" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" values="0 85 76;11 85 76;-8 85 76;0 85 76" dur="3.4s" repeatCount="indefinite"/>
+        </path>
+        <ellipse cx="62" cy="73" rx="25" ry="19" fill="url(#fur)"/>
+        <circle cx="54" cy="44" r="21" fill="url(#fur)"/>
+        <polygon points="36,33 32,12 50,25" fill="url(#fur)"/>
+        <polygon points="68,26 82,11 76,34" fill="url(#fur)"/>
+        <polygon points="38,30 35,17 47,26" fill="#ff8ab2"/>
+        <polygon points="69,26 78,16 74,31" fill="#ff8ab2"/>
+        <ellipse cx="47" cy="44" rx="3.3" ry="4.5" fill="#210918">
+          <animate attributeName="ry" values="4.5;4.5;0.4;4.5" keyTimes="0;0.9;0.95;1" dur="4.6s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="62" cy="44" rx="3.3" ry="4.5" fill="#210918">
+          <animate attributeName="ry" values="4.5;4.5;0.4;4.5" keyTimes="0;0.9;0.95;1" dur="4.6s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="45.8" cy="42.6" r="1.2" fill="#fff"/>
+        <circle cx="60.8" cy="42.6" r="1.2" fill="#fff"/>
+        <polygon points="54.5,49 51.5,53 57.5,53" fill="#ff5e95"/>
+        <path d="M49 56.5 Q54.5 60.5 54.5 53 Q54.5 60.5 60 56.5" fill="none" stroke="#210918" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <span class="tag">نازدارەکەم، لیلی ♾️</span>
+      <h1>١ ساڵ و ٤ مانگ لەگەڵ تۆ</h1>
+      <p class="sub">وەک بارانێکی هێواش و پاک، هاتنت هەموو دڵی منی تەڕ کرد بە جوانی و ناز.</p>
+
+      <div class="grid">
+        <div class="cell"><span class="num" id="y">1</span><span class="lbl">ساڵ</span></div>
+        <div class="cell"><span class="num" id="m">4</span><span class="lbl">مانگ</span></div>
+        <div class="cell"><span class="num" id="d">0</span><span class="lbl">ڕۆژ</span></div>
+        <div class="cell"><span class="num" id="h">00</span><span class="lbl">کاتژمێر</span></div>
+        <div class="cell"><span class="num" id="min">00</span><span class="lbl">خولەک</span></div>
+        <div class="cell"><span class="num" id="s">00</span><span class="lbl">چرکە</span></div>
+      </div>
+      <div class="sum" id="total">کۆی گشتی: ... ڕۆژ</div>
+    </div>
+
+    <button type="button" class="btn" id="openBtn">💌 نامەیەکی نازدار بۆ تۆ</button>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="letter">
+      <h2>بۆ نازدارەکەم، لیلی گیان 🖤</h2>
+      <p>
+        نازدارەکەم... لە ژێر ئەم بارانە هێواشەدا، تەنها بیرم لای تۆیە. ساڵێک و چوار مانگە لەگەڵت دەژیم و هەر ڕۆژێک لە ڕۆژەکانی پێشووتر زیاتر خۆشم دەوێیت.
+      </p>
+      <p>
+        تۆ ئەو چەترە گەرمەی کە لە ناو هەموو سەرما و بارانێکی ژیاندا دەمپارێزێت؛ بە پێکەنینێکی بچووکت هەموو شتێک لە بەرچاوم جوان دەبێت.
+      </p>
+      <p>
+        تا دوا هەناسە هەر بەو ناز و میهرەبانییەوە لەگەڵت دەمێنمەوە و سوپاس کە هەیت.
+      </p>
+      <div class="sig">بە هەموو دڵم،<br>خولە 🖤</div>
+      <button type="button" class="close" id="closeBtn">داخستن</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('modal');
+      const openBtn = document.getElementById('openBtn');
+      const closeBtn = document.getElementById('closeBtn');
+      let flyTimer = null;
+
+      function spawnFly() {
+        const el = document.createElement('div');
+        el.className = 'fly';
+        const arr = ['🖤', '💧', '✨', '🤍'];
+        el.textContent = arr[Math.floor(Math.random() * arr.length)];
+        el.style.left = (Math.random() * 92 + 2) + 'vw';
+        el.style.animationDuration = (3.4 + Math.random() * 2) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5600);
+      }
+
+      openBtn.addEventListener('click', () => {
+        modal.classList.add('open');
+        spawnFly();
+        clearInterval(flyTimer);
+        flyTimer = setInterval(spawnFly, 520);
+      });
+      closeBtn.addEventListener('click', () => { modal.classList.remove('open'); clearInterval(flyTimer); });
+      modal.addEventListener('click', e => { if (e.target === modal) { modal.classList.remove('open'); clearInterval(flyTimer); } });
+
+      const start = new Date(2025, 7, 25, 0, 0, 0);
+      function tick() {
+        const now = new Date();
+        let y = now.getFullYear() - start.getFullYear();
+        let m = now.getMonth() - start.getMonth();
+        let d = now.getDate() - start.getDate();
+        if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+        if (m < 0) { y--; m += 12; }
+
+        const diff = Math.max(0, now - start);
+        const days = Math.floor(diff / 86400000);
+        const hrs = Math.floor(diff / 3600000);
+
+        document.getElementById('y').textContent = y;
+        document.getElementById('m').textContent = m;
+        document.getElementById('d').textContent = d;
+        document.getElementById('h').textContent = String(now.getHours()).padStart(2, '0');
+        document.getElementById('min').textContent = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('s').textContent = String(now.getSeconds()).padStart(2, '0');
+        document.getElementById('total').textContent = `کۆی گشتی: ${days} ڕۆژ (${hrs.toLocaleString()} کاتژمێر)`;
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      const canvas = document.getElementById('rainCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = 1;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const heartPts = Array.from({ length: 820 }, () => {
+        const t = Math.random() * Math.PI * 2;
+        const shell = 0.75 + 0.25 * Math.cbrt(Math.random());
+        return {
+          x: 16 * Math.pow(Math.sin(t), 3) * shell,
+          y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * shell,
+          z: (Math.random() - 0.5) * 13 * Math.sin(t) * shell,
+          r: 0.9 + Math.random() * 1.9,
+          hue: 338 + Math.random() * 24
+        };
+      });
+
+      // Gentle slow rain drops + ripples
+      const drops = Array.from({ length: 130 }, () => ({
+        x: Math.random() * 1.2 - 0.1,
+        y: Math.random(),
+        len: 10 + Math.random() * 14,
+        speed: 130 + Math.random() * 110,
+        alpha: 0.16 + Math.random() * 0.34,
+        wind: -14 - Math.random() * 10
+      }));
+      const ripples = [];
+
+      const butterflies = Array.from({ length: 4 }, (_, i) => ({
+        phase: i * 1.6,
+        speed: 0.22 + i * 0.04,
+        rx: 0.22 + (i % 2) * 0.12,
+        ry: 0.1 + (i % 2) * 0.06,
+        cy: 0.26 + i * 0.09,
+        size: 10 + (i % 2) * 3,
+        hue: 335 + i * 14
+      }));
+
+      let rotY = 0, rotX = 0.06, drag = false, lx = 0, ly = 0;
+      canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('pointermove', e => {
+        if (!drag) return;
+        rotY += (e.clientX - lx) * 0.011;
+        rotX = Math.max(-0.65, Math.min(0.65, rotX + (e.clientY - ly) * 0.008));
+        lx = e.clientX; ly = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { drag = false; });
+
+      function drawButterfly(b, t) {
+        const a = t * b.speed + b.phase;
+        const x = (0.5 + Math.cos(a) * b.rx) * w;
+        const y = (b.cy + Math.sin(a * 2) * b.ry * 0.4) * h;
+        const flap = 0.28 + 0.72 * Math.abs(Math.sin(t * 7 + b.phase));
+        const tilt = -Math.sin(a) * 0.35;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(tilt);
+
+        const gL = ctx.createRadialGradient(-b.size * 0.6 * flap, 0, 1, -b.size * 0.6 * flap, 0, b.size * 1.2);
+        gL.addColorStop(0, `hsla(${b.hue}, 100%, 85%, 0.9)`);
+        gL.addColorStop(1, `hsla(${b.hue + 20}, 90%, 62%, 0.22)`);
+        ctx.fillStyle = gL;
+        ctx.beginPath();
+        ctx.ellipse(-b.size * 0.65 * flap, -2, b.size * flap, b.size * 0.66, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        const gR = ctx.createRadialGradient(b.size * 0.6 * flap, 0, 1, b.size * 0.6 * flap, 0, b.size * 1.2);
+        gR.addColorStop(0, `hsla(${b.hue}, 100%, 85%, 0.9)`);
+        gR.addColorStop(1, `hsla(${b.hue + 20}, 90%, 62%, 0.22)`);
+        ctx.fillStyle = gR;
+        ctx.beginPath();
+        ctx.ellipse(b.size * 0.65 * flap, -2, b.size * flap, b.size * 0.66, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -b.size * 0.5);
+        ctx.lineTo(0, b.size * 0.5);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      let last = performance.now();
+      function draw(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const t = now * 0.001;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5, cy = Math.min(h * 0.23, 152);
+        const aura = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.min(w, h) * 0.34);
+        aura.addColorStop(0, 'rgba(255, 80, 145, 0.28)');
+        aura.addColorStop(0.6, 'rgba(130, 55, 165, 0.12)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, w, h);
+
+        // Gentle slow rain
+        ctx.lineWidth = 1.15;
+        ctx.lineCap = 'round';
+        for (const d of drops) {
+          const px = d.x * w;
+          const py = d.y * h;
+          ctx.strokeStyle = `rgba(215, 232, 255, ${d.alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + d.wind * 0.08, py + d.len);
+          ctx.stroke();
+
+          d.y += (d.speed * dt) / h;
+          d.x += (d.wind * dt) / w;
+          if (d.y > 1.02) {
+            if (ripples.length < 28 && Math.random() < 0.35) {
+              ripples.push({ x: Math.max(0.06, Math.min(0.94, d.x)), y: 0.88 + Math.random() * 0.1, r: 2, a: 0.35 });
+            }
+            d.y = -0.05;
+            d.x = Math.random() * 1.2 - 0.1;
+          }
+        }
+
+        // Subtle rain ripples at bottom
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 24 * dt;
+          rp.a -= 0.42 * dt;
+          if (rp.a <= 0) { ripples.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(225, 235, 255, ${rp.a})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(rp.x * w, rp.y * h, rp.r * 1.8, rp.r * 0.45, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 3D Heart
+        if (!drag) rotY += 0.0085;
+        const pulse = 1 + Math.pow(Math.sin(t * 2.8), 4) * 0.08;
+        const scale = Math.min(w, h) * 0.0155 * pulse;
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+        const proj = heartPts.map(p => {
+          const x1 = p.x * cosY - p.z * sinY;
+          const z1 = p.z * cosY + p.x * sinY;
+          const y2 = p.y * cosX - z1 * sinX;
+          const z2 = z1 * cosX + p.y * sinX;
+          const fov = 28 / (28 + z2);
+          return { x: cx + x1 * scale * fov, y: cy + y2 * scale * fov, z: z2, r: p.r * fov, hue: p.hue };
+        }).sort((a, b) => b.z - a.z);
+
+        for (const q of proj) {
+          const depth = Math.max(0.22, Math.min(0.95, (20 - q.z) / 30));
+          ctx.fillStyle = `hsla(${q.hue}, 100%, ${58 + depth * 22}%, ${depth})`;
+          ctx.beginPath();
+          ctx.arc(q.x, q.y, Math.max(0.7, q.r), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const b of butterflies) drawButterfly(b, t);
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
